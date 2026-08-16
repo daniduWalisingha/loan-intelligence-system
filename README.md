@@ -12,37 +12,43 @@ Production-style ML project for **credit-risk assessment** and a future **loan-a
 
 ## Data flow
 
-```text
-data/raw/loan_approval_data.csv
-        |
-        v
-01_data_audit.ipynb
-        |
-        v
-02_data_cleaning.ipynb
-        |
-        +--> data/interim/loan_data_cleaned.csv
-        +--> data/interim/data_quality_flags.csv
-        |
-        v
-03_eda.ipynb (next)
-```
-
-## Important ML engineering rules
-
-1. Never edit the raw dataset manually.
-2. Never fit encoders/scalers/resamplers before the train/validation/test split.
-3. Resampling such as SMOTE may only be fitted to training data.
-4. `loan_interest_rate` remains a leakage/timeline candidate until its availability at application time is confirmed.
-5. `max_allowed_loan` must not be used as a production regression target until provenance is established.
-6. Model probability is not automatically a calibrated real-world probability; calibration will be evaluated before displaying it to users.
-
-## Run the first stages
-
-From the project root:
-
-```bash
-jupyter notebook
-```
-
-Open `notebooks/01_data_audit.ipynb`, then `02_data_cleaning.ipynb`.
+01 DATA AUDIT
+│
+│ reads
+▼
+raw/loan_approval_data.csv
+│
+▼
+Find problems
+│
+▼
+02 DATA CLEANING
+│
+│ reads RAW
+│
+▼
+Clean + validate
+│
+▼
+interim/loan_data_cleaned.csv
+│
+├─────────────────────┐
+▼                     ▼
+03 EDA            04 FEATURE ANALYSIS
+│                     │
+│                     ▼
+│              Define safe features
+│                     │
+└──────────┬──────────┘
+           ▼
+     DATA SPLITTING
+           │
+    ┌──────┼──────┐
+    ▼      ▼      ▼
+ Train    Val    Test
+    │
+    ▼
+05 RISK MODELLING
+    │
+    ▼
+06 RISK EVALUATION
