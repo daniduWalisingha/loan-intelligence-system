@@ -1,0 +1,14 @@
+{
+  "project_name": "Loan Intelligence \u2014 Credit Risk & Loan Affordability Decision Support System",
+  "raw_dataset": "data/raw/loan_approval_data.csv",
+  "classification_target": "loan_approval_status",
+  "classification_target_semantics": "UNVERIFIED; audit suggests default/credit-risk status rather than approval",
+  "affordability_target": "max_allowed_loan",
+  "affordability_target_status": "BLOCKED pending provenance/formula validation",
+  "random_state": 42,
+  "split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  }
+}
